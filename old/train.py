@@ -134,4 +134,4 @@ print(classification_report(y_test, preds))
 
 # Save
 joblib.dump(pipeline, "fraud_model.pkl")
-print("\nSaved fraud_model.pkl with merchant novelty included.")
+print("\nSaved fraud_model.pkl.")

@@ -107,6 +107,42 @@ print("SHAP rows:", shap_vals_fraud.shape[0])
 preds = pipeline.predict(X_raw)
 probs = pipeline.predict_proba(X_raw)[:, 1]  # fraud probability
 
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+    roc_auc_score
+)
+
+# Ensure ground truth exists
+if "is_fraud" not in df.columns:
+    raise ValueError("Ground truth column 'is_fraud' not found in dataset.")
+
+y_true = df["is_fraud"]
+y_pred = preds
+y_prob = probs
+
+# Metrics
+acc = accuracy_score(y_true, y_pred)
+prec = precision_score(y_true, y_pred, zero_division=0)
+rec = recall_score(y_true, y_pred, zero_division=0)
+f1 = f1_score(y_true, y_pred, zero_division=0)
+auc = roc_auc_score(y_true, y_prob)
+cm = confusion_matrix(y_true, y_pred)
+
+print("\n========== MODEL METRICS ==========")
+print("Accuracy:        ", round(acc, 3))
+print("Precision:       ", round(prec, 3))
+print("Recall:          ", round(rec, 3))
+print("F1 Score:        ", round(f1, 3))
+print("ROC-AUC:         ", round(auc, 3))
+print("\nConfusion Matrix:")
+print(cm)
+print("===================================\n")
+
+
 df["prediction"] = preds
 df["fraud_confidence"] = probs.round(3)  # round for readability
 
